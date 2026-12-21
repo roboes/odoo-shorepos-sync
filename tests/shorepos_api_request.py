@@ -177,11 +177,17 @@ for product in shorepos_products:
 
 shorepos_products_lookup = {str(product['id']): product.get('categories') for product in shorepos_products}
 
-# shorepos_products_df = pd.DataFrame(data=shorepos_products, index=None, dtype='str').sort_values(by=['categories', 'name'], ignore_index=True)
-# shorepos_products_df = shorepos_products_df[['category_ids', 'categories'] + [column for column in shorepos_products_df.columns if column not in ['category_ids', 'categories']]]
+shorepos_products_df = pd.DataFrame(data=shorepos_products, index=None, dtype='str').sort_values(by=['categories', 'name'], ignore_index=True)
+shorepos_products_df = shorepos_products_df[['category_ids', 'categories'] + [column for column in shorepos_products_df.columns if column not in ['category_ids', 'categories']]]
 
-# with pd.ExcelWriter(path=os.path.join(os.path.expanduser('~'), 'Downloads', 'Shore POS Products.xlsx'), date_format='YYYY-MM-DD', datetime_format='YYYY-MM-DD HH:MM:SS', engine=3 'xlsxwriter', engine_kwargs={'options': {'strings_to_formulas': False, 'strings_to_urls': False}}) as writer:
-# shorepos_products_df.to_excel(excel_writer=writer, sheet_name='Shore POS Products', na_rep='', header=True, index=False, index_label=None, freeze_panes=(1, 0))
+with pd.ExcelWriter(
+    path=os.path.join(os.path.expanduser('~'), 'Downloads', 'Shore POS Products.xlsx'),
+    date_format='YYYY-MM-DD',
+    datetime_format='YYYY-MM-DD HH:MM:SS',
+    engine='xlsxwriter',
+    engine_kwargs={'options': {'strings_to_formulas': False, 'strings_to_urls': False}},
+) as writer:
+    shorepos_products_df.to_excel(excel_writer=writer, sheet_name='Shore POS Products', na_rep='', header=True, index=False, index_label=None, freeze_panes=(1, 0))
 
 
 # Orders
