@@ -213,6 +213,7 @@ shorepos_orders_df = (
             'order_basket.receipt.pdf': 'order_basket_receipt_pdf',
         }
     )
+    .assign(product=lambda row: row['product'].map(lambda x: str(int(x)) if isinstance(x, float) and x.is_integer() else x))  # Avoid '31918209.0' when read as float
     .astype(
         dtype={
             'id': 'str',
@@ -228,7 +229,7 @@ shorepos_orders_df = (
             'order_amount_paid': 'float',
         }
     )
-    .assign(order_completed_at=lambda row: pd.to_datetime(arg=row['order_completed_at'], utc=True).dt.tz_localize(None))
+    .assign(order_completed_at=lambda row: pd.to_datetime(arg=row['order_completed_at'], utc=True).dt.tz_convert('Europe/Berlin').dt.tz_localize(None))
     .sort_values(by=['order_completed_at', 'order_id'], ignore_index=True)
 )
 
@@ -255,5 +256,3 @@ shorepos_orders_df['order_state'] = shorepos_orders_df['order_state'].apply(
 
 # List all unique order states currently in the dataset
 # print(sorted(shorepos_orders_df['order_state'].dropna().unique()))
-
-# shorepos_orders_df = shorepos_orders_df.filter(items=['order_completed_at', 'invoice_number', 'type', 'order_state', 'category', 'product', 'product_code', 'name', 'original_quantity', 'tax_rate', 'gross_price']).assign(original_quantity=lambda row: np.where(row['order_state'].str.contains('Canceled', na=False), -row['original_quantity'], row['original_quantity']))
